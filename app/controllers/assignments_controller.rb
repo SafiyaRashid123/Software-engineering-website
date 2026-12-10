@@ -14,6 +14,7 @@ class AssignmentsController < ApplicationController
   private
 
   def load_assignment
+    # Scope the lookup before displaying work so direct URLs cannot bypass assignment checks.
     @assignment = Assignment.includes(submission: :round).find_by!(id: params[:id], reviewer: current_user)
     head :forbidden unless current_user.memberships.exists?(classroom: @assignment.submission.round.classroom, role: 'student')
   end

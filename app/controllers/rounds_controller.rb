@@ -43,6 +43,7 @@ class RoundsController < ApplicationController
     return redirect_to classroom_round_path(@classroom, @round), alert: 'At least two submissions are needed.' if submissions.size < 2
     return redirect_to classroom_round_path(@classroom, @round), alert: 'Assignments are closed.' if @round.closed? || @round.results_open?
     return redirect_to classroom_round_path(@classroom, @round), alert: 'Reviewers have already been assigned.' if Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
+    # A circular assignment gives each submission one reviewer without self-review.
     Assignment.transaction do
       submissions.each_with_index do |submission, index|
         Assignment.create!(submission: submission, reviewer: submissions[(index + 1) % submissions.size].user)

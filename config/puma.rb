@@ -14,7 +14,7 @@ threads min_threads_count, max_threads_count
 rails_env = ENV.fetch("RAILS_ENV") { "development" }
 
 if rails_env == "production"
-  # If you are running more than 1 thread per process, the workers count
+  # When a process uses multiple threads, the workers count
   # should be equal to the number of processors (CPU cores) in production.
   #
   # It defaults to 1 because it's impossible to reliably detect how many

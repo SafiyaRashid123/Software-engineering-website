@@ -1,4 +1,4 @@
-# Be sure to restart your server when you modify this file.
+# Restart the server after changes to this configuration.
 
 # Configure parameters to be partially matched (e.g. passw matches password) and filtered from the log file.
 # Use this to limit dissemination of sensitive information.

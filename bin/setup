@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby.exe
 require "fileutils"
 
-# path to your application root.
+# Application root used by the setup commands.
 APP_ROOT = File.expand_path("..", __dir__)
 
 def system!(*args)
@@ -9,9 +9,7 @@ def system!(*args)
 end
 
 FileUtils.chdir APP_ROOT do
-  # This script is a way to set up or update your development environment automatically.
-  # This script is idempotent, so that you can run it at any time and get an expectable outcome.
-  # Add necessary setup steps to this file.
+  # Install dependencies and prepare the development environment.
 
   puts "== Installing dependencies =="
   system! "gem install bundler --conservative"

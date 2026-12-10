@@ -2,6 +2,11 @@
 
 Peerloop is a small class-based peer-feedback application for the CUHK software engineering project. Instructors create rounds, students submit text and review assigned peers, and instructors release feedback to its authors.
 
+- Application: https://software-engineering-website.onrender.com
+- Repository: https://github.com/SafiyaRashid123/Software-engineering-website
+- Deployed version: [`61e38ff63baf8a4ae858b164eb82cca13243073a`](https://github.com/SafiyaRashid123/Software-engineering-website/commit/61e38ff63baf8a4ae858b164eb82cca13243073a)
+- CI for the deployed version: [passing GitHub Actions run](https://github.com/SafiyaRashid123/Software-engineering-website/actions/runs/48587191278)
+
 ## Stack
 
 Ruby 3.3.8, Rails 7.1, SQLite locally, PostgreSQL in production, RSpec, Cucumber and GitHub Actions. Rails provides database migrations, server-side sessions and request testing; RSpec and Cucumber support unit and acceptance testing.
@@ -39,16 +44,17 @@ bundle exec rspec
 bundle exec cucumber
 ```
 
-On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. A local run measured 83.44% line coverage (121 of 145 application lines); rerun it against the final submitted commit. GitHub Actions is configured to run both suites on pushes and pull requests; a CI result is not available until the repository is pushed.
+On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. A local run measured 83.44% line coverage (121 of 145 application lines). GitHub Actions runs both suites on pushes and pull requests. The linked CI run above applies to the deployed version; rerun and update the link if a different version is submitted.
+
+## Development and testing evidence
+
+The reviewer-assignment story was implemented with a circular assignment and then checked with RSpec examples for self-review, duplicate assignments and class membership. Request tests cover assignment, access and deadlines, while a Cucumber scenario follows the workflow from assignment through feedback release. The tests were added after the initial implementation, so this work should not be described as a test-first TDD iteration. A genuine test-first iteration is still needed to document that course requirement accurately.
 
 ## Submission details to complete
 
 - Members: **to be supplied**
-- GitHub repository: https://github.com/SafiyaRashid123/Software-engineering-website; exact commit SHA for submission: **to be selected after deployment**
-- CI run for the submitted commit: **to be recorded after the final run**
-- Deployed URL: **not yet deployed**
+- Final graded commit and matching CI run: **confirm after the final changes and redeployment**
 - Video link: **not yet recorded**
-- TDD/BDD iteration: document an actual iteration and its test/implementation history before submission. Do not invent a retrospective test-first history.
 - Reused code and AI acknowledgement: Rails generated the application skeleton; OpenAI Codex assisted with implementation and documentation. Add any other reused material and course-required disclosures.
 
-The application has not yet been deployed or independently security reviewed. Production requires `DATABASE_URL` for PostgreSQL and a securely generated `SECRET_KEY_BASE`. For a Render deployment, use `bash bin/render-build.sh` as the build command and `bundle exec rails server -b 0.0.0.0` as the start command, and set `RAILS_ENV=production` and `RAILS_SERVE_STATIC_FILES=true`. The build script runs migrations. Set `SEED_DEMO=true` only for the demo deployment; it resets demo-account passwords on each build. Demo accounts are public and must never contain real students' work. Render's free PostgreSQL database expires after 30 days, so choose a plan that remains available through grading. Keep the submitted version, CI result and deployment accessible to the teaching team through grading.
+The application has not been independently security reviewed. Production requires `DATABASE_URL` for PostgreSQL and a securely generated `SECRET_KEY_BASE`. For a Render deployment, use `bash bin/render-build.sh` as the build command and `bundle exec rails server -b 0.0.0.0` as the start command, and set `RAILS_ENV=production` and `RAILS_SERVE_STATIC_FILES=true`. The build script runs migrations. Set `SEED_DEMO=true` only for the demo deployment; it resets demo-account passwords on each build. Demo accounts are public and must never contain real students' work. The current free PostgreSQL database expires on January 10, 2027. Keep the submitted version, CI result and deployment accessible through grading.

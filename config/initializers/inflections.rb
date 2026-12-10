@@ -1,8 +1,7 @@
-# Be sure to restart your server when you modify this file.
+# Restart the server after changes to this configuration.
 
 # Add new inflection rules using the following format. Inflections
-# are locale specific, and you may define rules for as many different
-# locales as you wish. All of these examples are active by default:
+# are locale specific. The examples below show custom inflection rules:
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.plural /^(ox)$/i, "\\1en"
 #   inflect.singular /^(ox)en/i, "\\1"

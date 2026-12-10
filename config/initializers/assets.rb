@@ -1,6 +1,6 @@
-# Be sure to restart your server when you modify this file.
+# Restart the server after changes to asset configuration.
 
-# Version of your assets, change this if you want to expire all your assets.
+# Changing the asset version expires previously cached assets.
 Rails.application.config.assets.version = "1.0"
 
 # Add additional assets to the asset load path.
