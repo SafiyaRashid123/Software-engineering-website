@@ -4,7 +4,7 @@ Peerloop is a small class-based peer-feedback application for the CUHK software 
 
 ## Stack
 
-Ruby 3.3.8, Rails 7.1, SQLite, RSpec, Cucumber and GitHub Actions. Rails provides database migrations, server-side sessions and request testing; RSpec and Cucumber support unit and acceptance testing. SQLite is convenient for local setup, but production deployment requires persistent database storage.
+Ruby 3.3.8, Rails 7.1, SQLite locally, PostgreSQL in production, RSpec, Cucumber and GitHub Actions. Rails provides database migrations, server-side sessions and request testing; RSpec and Cucumber support unit and acceptance testing.
 
 ## Local setup
 
@@ -44,11 +44,11 @@ On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, 
 ## Submission details to complete
 
 - Members: **to be supplied**
-- GitHub repository and exact commit SHA: **not yet published**
-- CI run for the submitted commit: **not yet available**
+- GitHub repository: https://github.com/SafiyaRashid123/Software-engineering-website; exact commit SHA for submission: **to be selected after deployment**
+- CI run for the submitted commit: **to be recorded after the final run**
 - Deployed URL: **not yet deployed**
 - Video link: **not yet recorded**
 - TDD/BDD iteration: document an actual iteration and its test/implementation history before submission. Do not invent a retrospective test-first history.
 - Reused code and AI acknowledgement: Rails generated the application skeleton; OpenAI Codex assisted with implementation and documentation. Add any other reused material and course-required disclosures.
 
-The application has not yet been deployed or independently security reviewed. Configure a durable production database and secure secret management before deployment. Keep the submitted version, CI result and deployment accessible to the teaching team through grading.
+The application has not yet been deployed or independently security reviewed. Production requires `DATABASE_URL` for PostgreSQL and a securely generated `SECRET_KEY_BASE`. For a Render deployment, use `bash bin/render-build.sh` as the build command and `bundle exec rails server -b 0.0.0.0` as the start command, and set `RAILS_ENV=production` and `RAILS_SERVE_STATIC_FILES=true`. The build script runs migrations. Set `SEED_DEMO=true` only for the demo deployment; it resets demo-account passwords on each build. Demo accounts are public and must never contain real students' work. Render's free PostgreSQL database expires after 30 days, so choose a plan that remains available through grading. Keep the submitted version, CI result and deployment accessible to the teaching team through grading.
