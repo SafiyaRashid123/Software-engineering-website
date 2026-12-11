@@ -80,6 +80,41 @@ RSpec.describe 'Feedback workflow', type: :request do
     expect(round.reload.results_open).to be(false)
   end
 
+  it 'prevents releasing a round before reviewers are assigned' do
+    sign_in(teacher)
+    post release_classroom_round_path(classroom, round)
+    expect(round.reload.results_open).to be(false)
+    expect(flash[:alert]).to eq('Assign reviewers before releasing feedback.')
+  end
+
+  it 'lets the instructor reopen an accidentally released round with no assignments' do
+    round.update!(results_open: true)
+    sign_in(teacher)
+    get classroom_round_path(classroom, round)
+    expect(response.body).to include('Reopen for reviewer assignment')
+    post reopen_classroom_round_path(classroom, round)
+    expect(round.reload.results_open).to be(false)
+    post assign_classroom_round_path(classroom, round)
+    expect(Assignment.count).to eq(2)
+  end
+
+  it 'does not reopen a round that already has an assignment and feedback' do
+    assignment = Assignment.create!(submission: alice_work, reviewer: bob, feedback: 'Useful')
+    round.update!(results_open: true)
+    sign_in(teacher)
+    post reopen_classroom_round_path(classroom, round)
+    expect(round.reload.results_open).to be(true)
+    expect(assignment.reload.feedback).to eq('Useful')
+  end
+
+  it 'prevents a student from reopening released results' do
+    round.update!(results_open: true)
+    sign_in(alice)
+    post reopen_classroom_round_path(classroom, round)
+    expect(response).to have_http_status(:forbidden)
+    expect(round.reload.results_open).to be(true)
+  end
+
   it 'lets an instructor create a valid round and rejects missing details' do
     sign_in(teacher)
     get new_classroom_round_path(classroom)

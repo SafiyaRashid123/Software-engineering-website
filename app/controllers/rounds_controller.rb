@@ -1,7 +1,7 @@
 class RoundsController < ApplicationController
   before_action :load_classroom
-  before_action :load_round, only: [:show, :assign, :release, :submit]
-  before_action :instructor_only, only: [:new, :create, :assign, :release]
+  before_action :load_round, only: [:show, :assign, :release, :reopen, :submit]
+  before_action :instructor_only, only: [:new, :create, :assign, :release, :reopen]
 
   def new
     @round = @classroom.rounds.new
@@ -80,8 +80,33 @@ class RoundsController < ApplicationController
   end
 
   def release
-    @round.update!(results_open: true)
-    redirect_to classroom_round_path(@classroom, @round), notice: 'Feedback is now visible to its authors.'
+    released = false
+    @round.with_lock do
+      if Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
+        @round.update!(results_open: true)
+        released = true
+      end
+    end
+    if released
+      redirect_to classroom_round_path(@classroom, @round), notice: 'Feedback is now visible to its authors.'
+    else
+      redirect_to classroom_round_path(@classroom, @round), alert: 'Assign reviewers before releasing feedback.'
+    end
+  end
+
+  def reopen
+    reopened = false
+    @round.with_lock do
+      if @round.results_open? && !Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
+        @round.update!(results_open: false)
+        reopened = true
+      end
+    end
+    if reopened
+      redirect_to classroom_round_path(@classroom, @round), notice: 'Round reopened for reviewer assignment.'
+    else
+      redirect_to classroom_round_path(@classroom, @round), alert: 'Only released rounds without assignments can be reopened.'
+    end
   end
 
   private

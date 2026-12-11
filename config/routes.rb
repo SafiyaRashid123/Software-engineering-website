@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     resources :rounds, only: [:new, :create, :show] do
       post :assign, on: :member
       post :release, on: :member
+      post :reopen, on: :member
       post :submit, on: :member
     end
   end

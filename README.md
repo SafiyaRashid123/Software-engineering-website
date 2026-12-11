@@ -36,7 +36,7 @@ The student display names are Satoru Gojo (`alex`), Nobita Nobi (`sam`), and Tan
 
 An instructor creates a round with a deadline. Students submit work in their own class. Once at least two students have submitted, an instructor assigns one reviewer to each submission. Reviewers read only work assigned to them and submit feedback before the deadline. The instructor releases feedback, after which each student can view feedback on their own work. The class page supports searching rounds by title.
 
-The first set of assignments is created in a circle, so each submission has one reviewer and nobody reviews their own work. If another student submits before the deadline, the app assigns an eligible peer with the fewest existing reviews. Existing assignments and feedback stay in place. The app rejects submissions after results are released, and it reports an error if no eligible reviewer remains.
+The first set of assignments is created in a circle, so each submission has one reviewer and nobody reviews their own work. If another student submits before the deadline, the app assigns an eligible peer with the fewest existing reviews. Existing assignments and feedback stay in place. Results cannot be released before reviewers are assigned. A mistakenly released round with no assignments can be reopened by its instructor. The app rejects submissions after results are released, and it reports an error if no eligible reviewer remains.
 
 There is no registration, class membership management screen, file upload, password reset, email delivery, or reassignment interface. Accounts and class memberships are seeded or managed through the Rails console. An instructor can start the initial assignment once per round.
 
@@ -48,7 +48,7 @@ bundle exec rspec
 bundle exec cucumber
 ```
 
-On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. The latest local run measured 94.40% line coverage (152 of 161 application lines). GitHub Actions runs both suites on pushes and pull requests. The CI link above is for the currently deployed version, which predates the latest local changes.
+On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. The latest local run measured 95.45% line coverage (168 of 176 application lines). GitHub Actions runs both suites on pushes and pull requests. The CI link above is for the currently deployed version, which predates the latest local changes.
 
 ## Development and testing evidence
 
