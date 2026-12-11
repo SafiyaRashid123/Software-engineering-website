@@ -7,6 +7,8 @@ end
 
 When('the student signs in and submits their work') do
   visit login_path
+  expect(page).to have_content('Course demonstration')
+  expect(page).to have_content('Not an official CUHK service')
   fill_in 'Email address', with: @student.email
   fill_in 'Password', with: 'password123'
   click_button 'Sign in'

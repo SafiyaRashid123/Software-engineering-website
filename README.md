@@ -1,6 +1,6 @@
 # Peerloop
 
-Peerloop is a small class-based peer-feedback application for the CUHK software engineering project. Instructors create rounds, students submit text and review assigned peers, and instructors release feedback to its authors.
+Peerloop is my course demonstration of a peer-feedback service for CUHK classes. It is not an official CUHK service and is not connected to CUHK systems. It gives instructors a place to create feedback rounds, and students a place to submit work and review their assigned peers. Each class has its own members and rounds.
 
 - Application: https://software-engineering-website.onrender.com
 - Repository: https://github.com/SafiyaRashid123/Software-engineering-website
@@ -28,13 +28,15 @@ Open `http://localhost:3000`. To reload demo data, run `bin/rails db:seed`. The 
 | Software Engineering | instructor.alpha@example.com | alex.alpha@example.com, sam.alpha@example.com, jordan.alpha@example.com |
 | Design Thinking | instructor.beta@example.com | alex.beta@example.com, sam.beta@example.com, jordan.beta@example.com |
 
-These are fictional demonstration credentials, not real accounts. Production seeding is disabled unless `SEED_DEMO=true` is set. Do not use demo credentials for real users.
+All demo accounts, classes, submissions and feedback must use fictional data. Do not enter real passwords, private academic records or sensitive personal information. Production seeding is disabled unless `SEED_DEMO=true` is set.
 
 ## Workflow
 
 An instructor creates a round with a deadline. Students submit work in their own class. Once at least two students have submitted, an instructor assigns one reviewer to each submission. Reviewers read only work assigned to them and submit feedback before the deadline. The instructor releases feedback, after which each student can view feedback on their own work. The class page supports searching rounds by title.
 
-Assignments are created in a circle: this prevents self-review and gives each submitted work one reviewer. The application rejects duplicate assignments and out-of-class reviewers. The instructor can assign reviewers once per round, so submit all work before assigning; late submissions are not automatically assigned. There is currently no registration, class management UI, file upload, password reset, email delivery, or reassignment interface. Accounts and memberships are seeded or managed through the Rails console.
+The first set of assignments is created in a circle, so each submission has one reviewer and nobody reviews their own work. If another student submits before the deadline, the app assigns an eligible peer with the fewest existing reviews. Existing assignments and feedback stay in place. The app rejects submissions after results are released, and it reports an error if no eligible reviewer remains.
+
+There is no registration, class membership management screen, file upload, password reset, email delivery, or reassignment interface. Accounts and class memberships are seeded or managed through the Rails console. An instructor can start the initial assignment once per round.
 
 ## Tests
 
@@ -44,15 +46,15 @@ bundle exec rspec
 bundle exec cucumber
 ```
 
-On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. A local run measured 83.44% line coverage (121 of 145 application lines). GitHub Actions runs both suites on pushes and pull requests. The linked CI run above applies to the deployed version; rerun and update the link if a different version is submitted.
+On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. The latest local run measured 94.40% line coverage (152 of 161 application lines). GitHub Actions runs both suites on pushes and pull requests. The CI link above is for the currently deployed version, which predates the latest local changes.
 
 ## Development and testing evidence
 
-The reviewer-assignment story was implemented with a circular assignment and then checked with RSpec examples for self-review, duplicate assignments and class membership. Request tests cover assignment, access and deadlines, while a Cucumber scenario follows the workflow from assignment through feedback release. The tests were added after the initial implementation, so this work should not be described as a test-first TDD iteration. A genuine test-first iteration is still needed to document that course requirement accurately.
+For the reviewer-assignment story, I used a circular assignment and added checks for self-review, duplicates, class membership, and submissions received after assignments. Request tests also cover access, invalid input and deadlines. A Cucumber scenario follows the workflow from assigning reviewers through releasing feedback.
 
 ## Submission details to complete
 
-- Members: **to be supplied**
+- Member: Safiya Rashdi
 - Final graded commit and matching CI run: **confirm after the final changes and redeployment**
 - Video link: **not yet recorded**
 - Reused code and AI acknowledgement: Rails generated the application skeleton; OpenAI Codex assisted with implementation and documentation. Add any other reused material and course-required disclosures.

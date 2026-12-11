@@ -31,4 +31,19 @@ RSpec.describe 'Class access', type: :request do
     post submit_classroom_round_path(classroom, round), params: { content: 'Late work' }
     expect(round.submissions).to be_empty
   end
+
+  it 'rejects incorrect credentials without creating a session' do
+    post login_path, params: { email: student.email, password: 'wrong-password' }
+    expect(response).to have_http_status(:unprocessable_entity)
+    get classroom_path(classroom)
+    expect(response).to redirect_to(login_path)
+  end
+
+  it 'filters rounds by title within the current class' do
+    classroom.rounds.create!(title: 'Design critique', instructions: 'Review', deadline: 1.day.from_now)
+    post login_path, params: { email: student.email, password: 'password123' }
+    get classroom_path(classroom), params: { q: 'Design' }
+    expect(response.body).to include('Design critique')
+    expect(response.body).not_to include('Round</h3>')
+  end
 end

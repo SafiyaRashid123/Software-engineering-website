@@ -28,14 +28,35 @@ class RoundsController < ApplicationController
 
   def submit
     return head :forbidden unless membership_for(@classroom).role == 'student'
-    return redirect_to classroom_round_path(@classroom, @round), alert: 'The deadline has passed.' if @round.closed?
-    submission = @round.submissions.find_or_initialize_by(user: current_user)
-    submission.content = params[:content]
-    if submission.save
-      redirect_to classroom_round_path(@classroom, @round), notice: 'Work saved.'
-    else
-      redirect_to classroom_round_path(@classroom, @round), alert: submission.errors.full_messages.to_sentence
+    message = nil
+    @round.with_lock do
+      if @round.closed?
+        message = 'The deadline has passed.'
+      elsif @round.results_open?
+        message = 'Submissions are closed because results have been released.'
+      else
+        submission = @round.submissions.find_or_initialize_by(user: current_user)
+        new_submission = submission.new_record?
+        submission.content = params[:content]
+        if submission.save
+          if new_submission && Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
+            # Keep existing reviews intact and assign the least-loaded eligible peer.
+            reviewer = @classroom.users.joins(:memberships)
+              .where(memberships: { classroom_id: @classroom.id, role: 'student' })
+              .where(id: @round.submissions.where.not(user_id: current_user.id).select(:user_id))
+              .min_by { |user| [Assignment.joins(:submission).where(reviewer: user, submissions: { round_id: @round.id }).count, user.id] }
+            unless reviewer
+              message = 'No eligible reviewer is available. Please contact the instructor.'
+              raise ActiveRecord::Rollback
+            end
+            Assignment.create!(submission: submission, reviewer: reviewer)
+          end
+        else
+          message = submission.errors.full_messages.to_sentence
+        end
+      end
     end
+    redirect_to classroom_round_path(@classroom, @round), **(message ? { alert: message } : { notice: 'Work saved.' })
   end
 
   def assign
@@ -44,7 +65,11 @@ class RoundsController < ApplicationController
     return redirect_to classroom_round_path(@classroom, @round), alert: 'Assignments are closed.' if @round.closed? || @round.results_open?
     return redirect_to classroom_round_path(@classroom, @round), alert: 'Reviewers have already been assigned.' if Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
     # A circular assignment gives each submission one reviewer without self-review.
-    Assignment.transaction do
+    @round.with_lock do
+      if @round.closed? || @round.results_open? || Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
+        return redirect_to classroom_round_path(@classroom, @round), alert: 'Assignments are closed or already assigned.'
+      end
+      submissions = @round.submissions.order(:id).to_a
       submissions.each_with_index do |submission, index|
         Assignment.create!(submission: submission, reviewer: submissions[(index + 1) % submissions.size].user)
       end
