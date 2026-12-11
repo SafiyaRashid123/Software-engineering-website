@@ -30,6 +30,8 @@ Open `http://localhost:3000`. To reload demo data, run `bin/rails db:seed`. The 
 
 All demo accounts, classes, submissions and feedback must use fictional data. Do not enter real passwords, private academic records or sensitive personal information. Production seeding is disabled unless `SEED_DEMO=true` is set.
 
+The student display names are Satoru Gojo (`alex`), Nobita Nobi (`sam`), and Tanjiro Kamado (`jordan`). The same fictional names are used in both classes with separate accounts.
+
 ## Workflow
 
 An instructor creates a round with a deadline. Students submit work in their own class. Once at least two students have submitted, an instructor assigns one reviewer to each submission. Reviewers read only work assigned to them and submit feedback before the deadline. The instructor releases feedback, after which each student can view feedback on their own work. The class page supports searching rounds by title.

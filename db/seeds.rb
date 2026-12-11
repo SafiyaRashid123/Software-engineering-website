@@ -8,11 +8,17 @@ demo_ideas = {
   'jordan' => 'I would like to create a tool that helps students find suitable times for group meetings.'
 }
 
+demo_names = {
+  'Alex' => 'Satoru Gojo',
+  'Sam' => 'Nobita Nobi',
+  'Jordan' => 'Tanjiro Kamado'
+}
+
 [['CSCI 3100 · Software Engineering', 'alpha'], ['UGEB 2301 · Design Thinking', 'beta']].each do |name, prefix|
   classroom = Classroom.find_or_create_by!(name: name)
   [['Instructor', 'instructor'], ['Alex', 'student'], ['Sam', 'student'], ['Jordan', 'student']].each do |person, role|
     user = User.find_or_initialize_by(email: "#{person.downcase}.#{prefix}@example.com")
-    user.update!(name: "#{person} #{prefix.capitalize}", password: 'DemoPass123!')
+    user.update!(name: demo_names.fetch(person, "#{person} #{prefix.capitalize}"), password: 'DemoPass123!')
     Membership.find_or_create_by!(classroom: classroom, user: user) { |m| m.role = role }
   end
   round = classroom.rounds.find_or_create_by!(title: 'First ideas') do |r|
