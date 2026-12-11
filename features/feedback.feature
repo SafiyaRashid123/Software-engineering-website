@@ -19,3 +19,20 @@ Feature: Peer feedback
     And there is another private class
     When the student signs in and visits the other class directly
     Then access to the other class is denied
+
+  Scenario: An instructor cannot release results before assigning reviewers
+    Given a class has an instructor and two submitted works
+    When the instructor tries to release the results without assignments
+    Then the results remain hidden
+
+  Scenario: A student cannot submit after the deadline
+    Given a student belongs to a class with an open round
+    And the round deadline has passed
+    When the student opens the closed round
+    Then the student cannot submit work
+
+  Scenario: A student cannot open another student's assigned review
+    Given a class has an instructor and two submitted works
+    And a review of Alice's work is assigned to Bob
+    When Alice visits that review directly
+    Then access to the review is denied

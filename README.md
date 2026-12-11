@@ -25,12 +25,12 @@ Open `http://localhost:3000`. To reload demo data, run `bin/rails db:seed`. The 
 
 | Class | Instructor | Students |
 | --- | --- | --- |
-| Software Engineering | instructor.alpha@example.com | alex.alpha@example.com, sam.alpha@example.com, jordan.alpha@example.com |
-| Design Thinking | instructor.beta@example.com | alex.beta@example.com, sam.beta@example.com, jordan.beta@example.com |
+| Software Engineering | Jake Peralta: jake.peralta@example.com | Satoru Gojo: satoru.gojo@example.com; Nobita Nobi: nobita.nobi@example.com; Tanjiro Kamado: tanjiro.kamado@example.com |
+| Design Thinking | Amy Santiago: amy.santiago@example.com | Natasha Romanoff: natasha.romanoff@example.com; Melinda May: melinda.may@example.com; Daisy Johnson: daisy.johnson@example.com |
 
 All demo accounts, classes, submissions and feedback must use fictional data. Do not enter real passwords, private academic records or sensitive personal information. Production seeding is disabled unless `SEED_DEMO=true` is set.
 
-The student display names are Satoru Gojo (`alex`), Nobita Nobi (`sam`), and Tanjiro Kamado (`jordan`). The same fictional names are used in both classes with separate accounts.
+Each class has its own separate instructor and student accounts.
 
 ## Workflow
 
@@ -52,13 +52,17 @@ On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, 
 
 ## Development and testing evidence
 
-For the reviewer-assignment story, I used a circular assignment and added checks for self-review, duplicates, class membership, and submissions received after assignments. Request tests also cover access, invalid input and deadlines. A Cucumber scenario follows the workflow from assigning reviewers through releasing feedback.
+For the reviewer-assignment story, I used a circular assignment and added checks for self-review, duplicates, class membership, and submissions received after assignments. Request tests cover access, invalid input and deadlines. Cucumber scenarios cover the main feedback workflow, class isolation, closed rounds, unassigned reviews and attempts to release results too early.
 
 ## Submission details to complete
 
-- Member: Safiya Rashdi
+- Member: Safiya Rashid (1155283889)
 - Final graded commit and matching CI run: **confirm after the final changes and redeployment**
 - Video link: **not yet recorded**
 - Reused code and AI acknowledgement: Rails generated the application skeleton; OpenAI Codex assisted with implementation and documentation. Add any other reused material and course-required disclosures.
 
-The application has not been independently security reviewed. Production requires `DATABASE_URL` for PostgreSQL and a securely generated `SECRET_KEY_BASE`. For a Render deployment, use `bash bin/render-build.sh` as the build command and `bundle exec rails server -b 0.0.0.0` as the start command, and set `RAILS_ENV=production` and `RAILS_SERVE_STATIC_FILES=true`. The build script runs migrations. Set `SEED_DEMO=true` only for the demo deployment; it resets demo-account passwords on each build. Demo accounts are public and must never contain real students' work. The current free PostgreSQL database expires on January 10, 2027. Keep the submitted version, CI result and deployment accessible through grading.
+## Deployment notes
+
+Render uses PostgreSQL through `DATABASE_URL` and a secret `SECRET_KEY_BASE`. The build command is `bash bin/render-build.sh`, and the start command is `bundle exec rails server -b 0.0.0.0`. Set `RAILS_ENV=production` and `RAILS_SERVE_STATIC_FILES=true`. The build script runs the database migrations. `SEED_DEMO=true` enables the fictional demo data and resets the demo passwords on each build.
+
+The current free database expires on January 10, 2027. The deployed site and submitted version need to remain available until grading is complete.

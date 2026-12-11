@@ -9,6 +9,7 @@ class Submission < ApplicationRecord
   private
 
   def student_in_class
+    # A user can submit only as a student in the round's class.
     return if round && round.classroom.memberships.exists?(user_id: user_id, role: 'student')
     errors.add(:user, 'must be a student in this class')
   end

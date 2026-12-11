@@ -8,6 +8,7 @@ class Assignment < ApplicationRecord
 
   def eligible_reviewer
     return unless submission
+    # Reviewer eligibility is checked against the submission's class, not a global role.
     errors.add(:reviewer, 'cannot review their own work') if reviewer_id == submission.user_id
     unless submission.round.classroom.memberships.exists?(user_id: reviewer_id, role: 'student')
       errors.add(:reviewer, 'must be a student in this class')

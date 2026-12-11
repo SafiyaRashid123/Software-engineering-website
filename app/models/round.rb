@@ -4,6 +4,7 @@ class Round < ApplicationRecord
   validates :title, :instructions, :deadline, presence: true
 
   def closed?
+    # The deadline itself is closed; all comparisons use the application clock.
     deadline <= Time.current
   end
 end

@@ -29,6 +29,7 @@ class RoundsController < ApplicationController
   def submit
     return head :forbidden unless membership_for(@classroom).role == 'student'
     message = nil
+    # Serialize submissions and assignment changes for the same round.
     @round.with_lock do
       if @round.closed?
         message = 'The deadline has passed.'
@@ -97,6 +98,7 @@ class RoundsController < ApplicationController
   def reopen
     reopened = false
     @round.with_lock do
+      # Reopening is limited to rounds with no assignments, preserving released feedback.
       if @round.results_open? && !Assignment.joins(:submission).where(submissions: { round_id: @round.id }).exists?
         @round.update!(results_open: false)
         reopened = true

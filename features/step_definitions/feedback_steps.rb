@@ -91,3 +91,47 @@ end
 Then('access to the other class is denied') do
   expect(@access_denied || page.status_code == 404).to be_truthy
 end
+
+When('the instructor tries to release the results without assignments') do
+  sign_in_as(@teacher)
+  visit classroom_round_path(@classroom, @round)
+  click_button 'Release feedback'
+end
+
+Then('the results remain hidden') do
+  expect(page).to have_content('Assign reviewers before releasing feedback.')
+  expect(@round.reload.results_open).to be(false)
+end
+
+Given('the round deadline has passed') do
+  @round.update!(deadline: 1.minute.ago)
+end
+
+When('the student opens the closed round') do
+  sign_in_as(@student)
+  visit classroom_round_path(@classroom, @round)
+end
+
+Then('the student cannot submit work') do
+  expect(page).to have_content('Closed')
+  expect(page).not_to have_button('Save submission')
+  expect(@round.submissions).to be_empty
+end
+
+Given("a review of Alice's work is assigned to Bob") do
+  submission = @round.submissions.find_by!(user: @author)
+  @review = Assignment.create!(submission: submission, reviewer: @reviewer)
+end
+
+When('Alice visits that review directly') do
+  sign_in_as(@author)
+  begin
+    visit assignment_path(@review)
+  rescue ActiveRecord::RecordNotFound
+    @review_denied = true
+  end
+end
+
+Then('access to the review is denied') do
+  expect(@review_denied || page.status_code == 404).to be_truthy
+end
