@@ -4,8 +4,9 @@ Peerloop is my course demonstration of a peer-feedback service for CUHK classes.
 
 - Application: https://software-engineering-website.onrender.com
 - Repository: https://github.com/SafiyaRashid123/Software-engineering-website
-- Deployed version: [`61e38ff63baf8a4ae858b164eb82cca13243073a`](https://github.com/SafiyaRashid123/Software-engineering-website/commit/61e38ff63baf8a4ae858b164eb82cca13243073a)
-- CI for the deployed version: [passing GitHub Actions run](https://github.com/SafiyaRashid123/Software-engineering-website/actions/runs/48587191278)
+- Application version tested: [`de272179e8cfaf71c14a0625c9601cab4ea377e0`](https://github.com/SafiyaRashid123/Software-engineering-website/commit/de272179e8cfaf71c14a0625c9601cab4ea377e0)
+- CI for that application version: [passing GitHub Actions run](https://github.com/SafiyaRashid123/Software-engineering-website/actions/runs/48727735246)
+- [Demo video](https://drive.google.com/file/d/18WrJG9PqZj6itrZV7Jf0RHqU-a4ZSI3Z/view?usp=sharing)
 
 ## Stack
 
@@ -48,18 +49,16 @@ bundle exec rspec
 bundle exec cucumber
 ```
 
-On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. The latest local run measured 95.45% line coverage (168 of 176 application lines). GitHub Actions runs both suites on pushes and pull requests. The CI link above is for the currently deployed version, which predates the latest local changes.
+On PowerShell use `$env:RAILS_ENV = 'test'` before preparing the test database, and remove it with `Remove-Item Env:RAILS_ENV` afterwards. RSpec runs SimpleCov and writes the line coverage report to `coverage/index.html`. The latest full local run measured 95.45% line coverage (168 of 176 application lines). GitHub Actions runs both suites on pushes and pull requests.
 
 ## Development and testing evidence
 
 For the reviewer-assignment story, I used a circular assignment and added checks for self-review, duplicates, class membership, and submissions received after assignments. Request tests cover access, invalid input and deadlines. Cucumber scenarios cover the main feedback workflow, class isolation, closed rounds, unassigned reviews and attempts to release results too early.
 
-## Submission details to complete
+## Submission details
 
 - Member: Safiya Rashid (1155283889)
-- Final graded commit and matching CI run: **confirm after the final changes and redeployment**
-- Video link: **not yet recorded**
-- Reused code and AI acknowledgement: Rails generated the application skeleton; OpenAI Codex assisted with implementation and documentation. Add any other reused material and course-required disclosures.
+- Reused code and AI acknowledgement: Rails generated the application skeleton; OpenAI Codex assisted with implementation and documentation.
 
 ## Deployment notes
 
